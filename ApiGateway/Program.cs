@@ -3,8 +3,8 @@ builder.Services.AddHttpClient();
 var app = builder.Build();
 
 // El cliente externo solo le pega al puerto 5000
-app.MapWithGateway("/catalogo/{id}", "http://localhost:5002/api/productos/{id}");
-app.MapWithGateway("/usuarios/{id}", "http://localhost:5001/api/usuarios/{id}/saldo");
+app.MapMapWithGateway("/catalogo/{id}", "http://localhost:5002/api/productos/{id}");
+app.MapMapWithGateway("/usuarios/{id}", "http://localhost:5001/api/usuarios/{id}/saldo");
 
 // Endpoint de Checkout
 app.MapPost("/checkout", async (CompraRequest cuerpo, HttpClient client) =>
@@ -25,7 +25,7 @@ public record CompraRequest(int UsuarioId, int ProductoId);
 // Extensión (MapWithGateway)
 static class GatewayExtensions
 {
-    public static void MapWithGateway(this WebApplication app, string pattern, string targetUrl)
+    public static void MapMapWithGateway(this WebApplication app, string pattern, string targetUrl)
     {
         app.MapGet(pattern, async (int id, HttpClient client) =>
         {
